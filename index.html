@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="Discover considered essentials and modern classics at Forme Studio.">
+  <title>Forme Studio — Considered essentials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #20231f;
+      --muted: #777a72;
+      --paper: #f7f6f2;
+      --white: #fff;
+      --line: #e8e7e1;
+      --olive: #59644b;
+      --olive-dark: #414b36;
+      --sand: #eeece5;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --shadow: 0 18px 55px rgba(32, 35, 31, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button { color: inherit; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { height: 34px; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #f6f5f0; font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .announcement span { color: #d7d0bc; margin-left: 5px; }
+    .site-header { position: sticky; z-index: 20; top: 0; background: rgba(247,246,242,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(32,35,31,.08); }
+    .header-inner { max-width: 1440px; height: 76px; padding: 0 6.1%; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 19px; font-weight: 700; letter-spacing: .13em; white-space: nowrap; }
+    .brand-mark { width: 25px; height: 25px; display: grid; place-items: center; border: 1px solid var(--ink); border-radius: 50%; font-family: var(--serif); font-size: 15px; font-weight: 500; letter-spacing: 0; }
+    .main-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; margin-right: auto; }
+    .nav-link { position: relative; border: 0; padding: 10px 0; background: none; color: #565951; cursor: pointer; font-size: 12px; }
+    .nav-link:hover, .nav-link.active { color: var(--ink); }
+    .nav-link.active::after { position: absolute; right: 0; bottom: 3px; left: 0; height: 1px; background: var(--olive); content: ""; }
+    .header-actions { display: flex; align-items: center; gap: 20px; }
+    .icon-button { position: relative; width: 25px; height: 30px; display: inline-grid; place-items: center; border: 0; background: transparent; cursor: pointer; }
+    .icon-button svg { width: 19px; height: 19px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+    .count-badge { position: absolute; top: 0; right: -7px; min-width: 15px; height: 15px; padding: 0 4px; display: grid; place-items: center; border-radius: 20px; background: var(--olive); color: white; font-size: 9px; }
+    .menu-toggle { display: none; }
+    .page { display: none; }
+    .page.active { display: block; }
+    .hero { max-width: 1440px; min-height: 530px; margin: auto; padding: 52px 6.1% 58px; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 7%; }
+    .hero-copy { max-width: 455px; padding: 15px 0 24px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--olive); font-size: 10px; font-weight: 600; letter-spacing: .17em; text-transform: uppercase; }
+    .eyebrow::before { width: 25px; height: 1px; background: currentColor; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 { max-width: 510px; margin: 23px 0 17px; font-family: var(--serif); font-size: clamp(44px, 5vw, 68px); font-weight: 500; letter-spacing: -.045em; line-height: 1.04; }
+    .hero h1 em { color: var(--olive); font-weight: 500; }
+    .hero-copy > p { max-width: 350px; margin-bottom: 27px; color: var(--muted); font-size: 13px; line-height: 1.9; }
+    .button { min-height: 46px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 11px; border: 1px solid var(--ink); background: var(--ink); color: white; cursor: pointer; font-size: 11px; letter-spacing: .035em; transition: background .2s, color .2s, transform .2s; }
+    .button:hover { background: var(--olive-dark); border-color: var(--olive-dark); transform: translateY(-1px); }
+    .button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button.secondary:hover { background: var(--ink); color: white; }
+    .hero-image-wrap { position: relative; height: 424px; background: #e6e2d9; }
+    .hero-image { width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
+    .hero-note { position: absolute; right: -18px; bottom: 23px; padding: 14px 18px; background: var(--paper); box-shadow: var(--shadow); font-size: 10px; letter-spacing: .04em; }
+    .hero-note strong { display: block; margin-bottom: 4px; font-family: var(--serif); font-size: 15px; font-weight: 500; }
+    .trust-row { max-width: 1440px; margin: 0 auto; padding: 0 6.1% 42px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+    .trust-item { display: flex; align-items: center; gap: 11px; color: #62655d; font-size: 10px; }
+    .trust-item svg { width: 18px; height: 18px; stroke: var(--olive); stroke-width: 1.4; fill: none; }
+    .shop-section { max-width: 1440px; margin: auto; padding: 68px 6.1% 90px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading h2, .page-heading h1 { margin: 12px 0 0; font-family: var(--serif); font-size: clamp(32px, 4vw, 44px); font-weight: 500; letter-spacing: -.035em; }
+    .section-heading p { max-width: 380px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; }
+    .shop-toolbar { min-height: 53px; margin-bottom: 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .filters { display: flex; align-items: center; gap: 21px; overflow-x: auto; scrollbar-width: none; }
+    .filter-chip { flex: 0 0 auto; padding: 17px 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--muted); cursor: pointer; font-size: 10px; }
+    .filter-chip.active { border-color: var(--olive); color: var(--ink); }
+    .shop-tools { display: flex; align-items: center; gap: 16px; }
+    .search-box { width: 174px; display: flex; align-items: center; gap: 7px; }
+    .search-box svg { width: 15px; height: 15px; flex: 0 0 auto; stroke: var(--muted); fill: none; stroke-width: 1.6; }
+    .search-box input { width: 100%; min-width: 0; border: 0; outline: 0; background: none; color: var(--ink); font-size: 10px; }
+    .search-box input::placeholder { color: #999b94; }
+    .sort-select { padding: 7px 0 7px 8px; border: 0; background: transparent; color: #65685f; font-size: 10px; outline: 0; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px 18px; }
+    .product-card { min-width: 0; }
+    .product-image-wrap { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: #e8e6e0; }
+    .product-image { width: 100%; height: 100%; object-fit: cover; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+    .product-card:hover .product-image { transform: scale(1.035); }
+    .product-tag { position: absolute; top: 12px; left: 12px; padding: 6px 8px; background: rgba(247,246,242,.94); font-size: 8px; letter-spacing: .1em; text-transform: uppercase; }
+    .wishlist-button { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(247,246,242,.94); cursor: pointer; }
+    .wishlist-button svg { width: 16px; height: 16px; fill: none; stroke: var(--ink); stroke-width: 1.4; }
+    .wishlist-button.saved svg { fill: #a36358; stroke: #a36358; }
+    .quick-add { position: absolute; right: 10px; bottom: 10px; left: 10px; min-height: 39px; border: 0; background: rgba(247,246,242,.96); cursor: pointer; font-size: 10px; opacity: 0; transform: translateY(6px); transition: .2s; }
+    .product-card:hover .quick-add, .quick-add:focus { opacity: 1; transform: translateY(0); }
+    .product-meta { padding: 13px 1px 0; }
+    .product-title-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .product-title { margin: 0; font-size: 11px; font-weight: 500; }
+    .product-price { flex: 0 0 auto; font-size: 11px; }
+    .product-description { margin: 7px 0 8px; color: var(--muted); font-size: 9px; }
+    .swatches { display: flex; gap: 5px; }
+    .swatch { width: 10px; height: 10px; border: 1px solid rgba(32,35,31,.16); border-radius: 50%; }
+    .empty-state { grid-column: 1 / -1; padding: 68px 20px; text-align: center; color: var(--muted); }
+    .empty-state h3 { margin-bottom: 8px; color: var(--ink); font-family: var(--serif); font-size: 27px; font-weight: 500; }
+    .story-banner { max-width: 1440px; margin: 0 auto 75px; padding: 0 6.1%; }
+    .story-inner { min-height: 250px; padding: 36px 8%; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; background: #e9e9e1; }
+    .story-inner h2 { max-width: 470px; margin: 14px 0 10px; font-family: var(--serif); font-size: 34px; font-weight: 500; letter-spacing: -.025em; }
+    .story-inner p { max-width: 430px; margin: 0; color: #6f7269; font-size: 11px; line-height: 1.8; }
+    .story-stamp { width: 110px; height: 110px; display: grid; place-items: center; border: 1px solid #b9bbae; border-radius: 50%; color: var(--olive); text-align: center; font-family: var(--serif); font-size: 16px; line-height: 1.25; transform: rotate(-10deg); }
+
+    .inner-page { max-width: 1120px; min-height: 68vh; margin: auto; padding: 66px 6.1% 95px; }
+    .page-heading { margin-bottom: 36px; }
+    .page-heading p { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+    .list-layout { display: grid; grid-template-columns: 1fr 310px; gap: 55px; align-items: start; }
+    .cart-list { border-top: 1px solid var(--line); }
+    .cart-item { display: grid; grid-template-columns: 105px 1fr auto; gap: 19px; padding: 20px 0; border-bottom: 1px solid var(--line); }
+    .cart-item img { width: 105px; height: 130px; object-fit: cover; background: var(--sand); }
+    .cart-item-info { padding-top: 4px; }
+    .cart-item-info h3 { margin: 0 0 6px; font-size: 12px; font-weight: 500; }
+    .cart-item-info p { margin: 0 0 11px; color: var(--muted); font-size: 10px; }
+    .cart-item-price { padding-top: 4px; font-size: 11px; }
+    .quantity-control { width: fit-content; height: 29px; display: flex; align-items: center; border: 1px solid var(--line); }
+    .quantity-control button { width: 27px; height: 27px; border: 0; background: transparent; cursor: pointer; font-size: 14px; }
+    .quantity-control span { min-width: 24px; text-align: center; font-size: 10px; }
+    .remove-button { margin-top: 10px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 9px; text-decoration: underline; text-underline-offset: 3px; }
+    .summary-card { position: sticky; top: 105px; padding: 24px; background: #efeee8; }
+    .summary-card h2 { margin: 0 0 22px; font-family: var(--serif); font-size: 24px; font-weight: 500; }
+    .summary-row { display: flex; justify-content: space-between; gap: 10px; margin: 12px 0; color: #676a61; font-size: 10px; }
+    .summary-row.total { margin-top: 18px; padding-top: 16px; border-top: 1px solid #dcdcd3; color: var(--ink); font-size: 12px; font-weight: 600; }
+    .summary-card .button { width: 100%; margin-top: 10px; }
+    .summary-note { margin: 13px 0 0; color: var(--muted); text-align: center; font-size: 9px; line-height: 1.6; }
+    .empty-page { padding: 70px 20px; border-top: 1px solid var(--line); text-align: center; }
+    .empty-page .empty-icon { width: 45px; height: 45px; margin: 0 auto 17px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; color: var(--olive); }
+    .empty-page svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+    .empty-page h2 { margin: 0 0 9px; font-family: var(--serif); font-size: 28px; font-weight: 500; }
+    .empty-page p { margin: 0 auto 20px; color: var(--muted); font-size: 11px; }
+    .checkout-progress { display: flex; align-items: center; gap: 12px; margin: -10px 0 34px; color: #a0a198; font-size: 9px; letter-spacing: .08em; text-transform: uppercase; }
+    .checkout-progress .current { color: var(--olive); }
+    .checkout-progress .line { width: 35px; height: 1px; background: #d8d8d0; }
+    .checkout-layout { display: grid; grid-template-columns: 1fr 340px; gap: 62px; align-items: start; }
+    .checkout-form { border-top: 1px solid var(--line); }
+    .form-section { padding: 22px 0 25px; border-bottom: 1px solid var(--line); }
+    .form-section h2 { margin: 0 0 18px; font-size: 13px; font-weight: 500; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #686b63; font-size: 9px; }
+    .field input, .field select { width: 100%; height: 40px; padding: 0 11px; border: 1px solid #dfdfd8; border-radius: 0; outline: 0; background: #fbfaf7; color: var(--ink); font-size: 10px; }
+    .field input:focus, .field select:focus { border-color: var(--olive); }
+    .payment-method { margin-bottom: 14px; padding: 12px; display: flex; align-items: center; gap: 9px; border: 1px solid var(--olive); background: #fbfaf7; font-size: 10px; }
+    .payment-method input { accent-color: var(--olive); }
+    .payment-logos { margin-left: auto; color: var(--muted); font-size: 9px; letter-spacing: .05em; }
+    .demo-note { margin: 13px 0 0; color: var(--muted); font-size: 9px; line-height: 1.65; }
+    .form-error { display: none; margin: 12px 0 0; color: #a0443c; font-size: 10px; }
+    .checkout-summary { padding: 22px; background: #efeee8; }
+    .checkout-summary h2 { margin: 0 0 17px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .mini-items { max-height: 220px; overflow: auto; }
+    .mini-item { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; color: #66695f; font-size: 9px; }
+    .mini-item strong { color: var(--ink); font-weight: 500; white-space: nowrap; }
+    .checkout-summary .summary-row { margin: 10px 0; }
+    .confirmation { max-width: 600px; margin: 35px auto; padding: 48px; background: #efeee8; text-align: center; }
+    .confirmation .checkmark { width: 54px; height: 54px; margin: 0 auto 20px; display: grid; place-items: center; border-radius: 50%; background: var(--olive); color: white; font-size: 23px; }
+    .confirmation h2 { margin: 0 0 10px; font-family: var(--serif); font-size: 34px; font-weight: 500; }
+    .confirmation p { color: var(--muted); font-size: 11px; line-height: 1.8; }
+
+    .site-footer { background: #22251f; color: #f5f4ed; }
+    .footer-main { max-width: 1440px; margin: auto; padding: 55px 6.1% 42px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.25fr; gap: 45px; }
+    .footer-brand { align-self: start; }
+    .footer-brand .brand { color: #f5f4ed; }
+    .footer-brand .brand-mark { border-color: #f5f4ed; }
+    .footer-brand p { max-width: 225px; margin: 16px 0 0; color: #a9aca2; font-size: 10px; line-height: 1.8; }
+    .footer-col h3 { margin: 3px 0 17px; color: #f5f4ed; font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
+    .footer-col a, .footer-col button { display: block; margin: 11px 0; padding: 0; border: 0; background: none; color: #aaada3; cursor: pointer; font-size: 10px; }
+    .footer-col a:hover, .footer-col button:hover { color: white; }
+    .newsletter-copy { margin-bottom: 13px; color: #aaada3; font-size: 10px; line-height: 1.7; }
+    .newsletter-form { display: flex; border-bottom: 1px solid #676a60; }
+    .newsletter-form input { width: 100%; min-width: 0; padding: 11px 0; border: 0; outline: 0; background: transparent; color: white; font-size: 10px; }
+    .newsletter-form button { padding: 0 0 0 10px; border: 0; background: transparent; color: white; cursor: pointer; font-size: 10px; }
+    .footer-bottom { max-width: 1440px; margin: auto; padding: 17px 6.1%; display: flex; justify-content: space-between; gap: 15px; border-top: 1px solid #3b3e37; color: #91958b; font-size: 9px; }
+    .toast { position: fixed; z-index: 50; right: 22px; bottom: 22px; max-width: calc(100vw - 44px); padding: 14px 18px; background: var(--ink); color: white; box-shadow: var(--shadow); font-size: 11px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: .25s; }
+    .toast.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 950px) {
+      .header-inner { padding: 0 4%; }
+      .main-nav { gap: 19px; }
+      .hero, .trust-row, .shop-section, .story-banner { padding-right: 4%; padding-left: 4%; }
+      .hero { min-height: 460px; gap: 5%; }
+      .hero-image-wrap { height: 375px; }
+      .product-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      .footer-main, .footer-bottom { padding-right: 4%; padding-left: 4%; }
+      .checkout-layout { grid-template-columns: 1fr 300px; gap: 30px; }
+    }
+    @media (max-width: 700px) {
+      .announcement { height: 30px; font-size: 8px; }
+      .header-inner { height: 64px; padding: 0 20px; gap: 14px; }
+      .brand { font-size: 16px; }
+      .brand-mark { width: 22px; height: 22px; font-size: 13px; }
+      .menu-toggle { display: inline-grid; margin-right: auto; }
+      .main-nav { position: absolute; top: 64px; right: 0; left: 0; padding: 10px 22px 18px; display: none; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+      .main-nav.open { display: flex; flex-direction: column; }
+      .nav-link { padding: 13px 0; text-align: left; }
+      .nav-link.active::after { right: auto; width: 35px; bottom: 6px; }
+      .header-actions { gap: 14px; }
+      .header-actions [aria-label="Search products"] { display: none; }
+      .hero { min-height: auto; padding: 38px 20px 25px; grid-template-columns: 1fr; gap: 26px; }
+      .hero-copy { padding: 0; }
+      .hero h1 { max-width: 430px; margin: 17px 0 12px; font-size: clamp(42px, 12vw, 58px); }
+      .hero-copy > p { max-width: 350px; margin-bottom: 19px; font-size: 12px; }
+      .hero-image-wrap { height: min(94vw, 380px); }
+      .hero-note { right: 10px; bottom: 10px; }
+      .trust-row { padding: 10px 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px 10px; }
+      .trust-item { font-size: 9px; }
+      .shop-section { padding: 48px 20px 60px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 9px; margin-bottom: 20px; }
+      .section-heading h2, .page-heading h1 { font-size: 36px; }
+      .shop-toolbar { align-items: stretch; flex-direction: column; gap: 0; padding: 0 0 9px; }
+      .filters { gap: 19px; }
+      .filter-chip { padding: 13px 0 9px; }
+      .shop-tools { justify-content: space-between; }
+      .search-box { width: 58%; }
+      .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 25px 11px; }
+      .product-tag { top: 8px; left: 8px; padding: 5px 6px; font-size: 7px; }
+      .wishlist-button { top: 7px; right: 7px; width: 29px; height: 29px; }
+      .quick-add { right: 7px; bottom: 7px; left: 7px; min-height: 35px; opacity: 1; transform: none; font-size: 9px; }
+      .product-meta { padding-top: 10px; }
+      .product-title, .product-price { font-size: 10px; }
+      .product-description { font-size: 8px; }
+      .story-banner { margin-bottom: 48px; padding: 0 20px; }
+      .story-inner { min-height: 230px; padding: 27px 24px; grid-template-columns: 1fr; }
+      .story-inner h2 { font-size: 29px; }
+      .story-stamp { display: none; }
+      .inner-page { padding: 45px 20px 70px; }
+      .page-heading { margin-bottom: 27px; }
+      .list-layout, .checkout-layout { grid-template-columns: 1fr; gap: 25px; }
+      .summary-card, .checkout-summary { position: static; }
+      .cart-item { grid-template-columns: 78px 1fr auto; gap: 12px; }
+      .cart-item img { width: 78px; height: 100px; }
+      .cart-item-info h3, .cart-item-price { font-size: 10px; }
+      .cart-item-info p { font-size: 9px; }
+      .footer-main { padding: 42px 20px 30px; grid-template-columns: 1fr 1fr; gap: 30px 20px; }
+      .footer-brand { grid-column: 1 / -1; }
+      .footer-bottom { padding: 14px 20px; font-size: 8px; }
+      .confirmation { margin: 12px 0; padding: 35px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders over $150 <span>— Shop the new collection</span></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <a class="brand" href="#" data-page="shop" aria-label="Forme Studio home"><span class="brand-mark">f</span> FORME</a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="shop">Shop all</button>
+        <button class="nav-link" data-category="New">New arrivals</button>
+        <button class="nav-link" data-category="Clothing">Clothing</button>
+        <button class="nav-link" data-category="Accessories">Accessories</button>
+        <button class="nav-link" data-page="story">Our approach</button>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button" data-page="wishlist" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8.8 1.4Z"/></svg>
+          <span class="count-badge" id="wishlistCount">0</span>
+        </button>
+        <button class="icon-button" id="searchFocus" aria-label="Search products">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        </button>
+        <button class="icon-button" data-page="cart" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
+          <span class="count-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div id="shopPage" class="page active">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">The new season, considered</span>
+          <h1>Less, but<br><em>so much better.</em></h1>
+          <p>Thoughtful pieces for the everyday. Made to be worn often, loved for longer, and passed along when the time comes.</p>
+          <button class="button" data-scroll-shop>Discover the collection <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=85" alt="Friends wearing modern neutral-toned outfits outdoors">
+          <div class="hero-note"><strong>Everyday, elevated.</strong>Our Spring / Summer edit</div>
+        </div>
+      </section>
+      <section class="trust-row" aria-label="Shopping benefits">
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>Complimentary shipping over $150</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.2-5.5L4 9"/><path d="M4 4v5h5m3-2v5l3 2"/></svg>Easy 30-day returns</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v5c0 5 3.4 8.3 8 10 4.6-1.7 8-5 8-10V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Responsibly made, always</div>
+        <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/><circle cx="12" cy="12" r="9"/></svg>Considered materials</div>
+      </section>
+      <section class="shop-section" id="collection">
+        <div class="section-heading">
+          <div><span class="eyebrow">Good things, made to last</span><h2>Find your forever pieces</h2></div>
+          <p>Modern essentials, thoughtfully designed and easy to wear. Discover the pieces you'll reach for again and again.</p>
+        </div>
+        <div class="shop-toolbar">
+          <div class="filters" id="filters" aria-label="Filter products"></div>
+          <div class="shop-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="searchInput" type="search" placeholder="Search pieces..." aria-label="Search products">
+            </label>
+            <select class="sort-select" id="sortSelect" aria-label="Sort products">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+      <section class="story-banner">
+        <div class="story-inner">
+          <div><span class="eyebrow">A little more thoughtful</span><h2>Good clothes should feel good in every way.</h2><p>We work with trusted makers and carefully chosen materials to create everyday pieces with a lighter footprint and a longer life.</p></div>
+          <div class="story-stamp">Wear well.<br>Live well.</div>
+        </div>
+      </section>
+    </div>
+
+    <section id="wishlistPage" class="page inner-page">
+      <div class="page-heading"><span class="eyebrow">Saved for later</span><h1>Your wishlist</h1><p>A place for the pieces you can't stop thinking about.</p></div>
+      <div class="product-grid" id="wishlistGrid"></div>
+    </section>
+
+    <section id="cartPage" class="page inner-page">
+      <div class="page-heading"><span class="eyebrow">Your selection</span><h1>Shopping bag</h1><p id="cartSubtitle">Take another look at the pieces you've chosen.</p></div>
+      <div id="cartContent"></div>
+    </section>
+
+    <section id="paymentPage" class="page inner-page">
+      <div class="page-heading"><span class="eyebrow">Almost yours</span><h1>Checkout</h1><p>We can't wait for these to find their way to you.</p></div>
+      <div class="checkout-progress"><span class="current">01 &nbsp; Information</span><span class="line"></span><span class="current">02 &nbsp; Payment</span><span class="line"></span><span>03 &nbsp; Complete</span></div>
+      <div id="checkoutContent"></div>
+    </section>
+
+    <section id="storyPage" class="page inner-page">
+      <div class="page-heading"><span class="eyebrow">The Forme point of view</span><h1>Fewer things.<br>Better chosen.</h1><p>Clothing designed for real life, and made with a little more care.</p></div>
+      <div style="max-width:700px;color:#686b63;font-size:13px;line-height:2">
+        <p>We believe a good wardrobe isn't about having more. It's about finding the pieces that feel like you—comfortable, considered, and ready for wherever the day takes you.</p>
+        <p>That's why we focus on timeless shapes, responsible materials, and working with makers who care about what they do. We make in thoughtful quantities, so each piece has the attention it deserves.</p>
+        <p>Wear it often. Repair it when you can. Love it for a long time.</p>
+        <button class="button" data-page="shop" style="margin-top:12px">Explore the collection <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-brand"><a class="brand" href="#" data-page="shop"><span class="brand-mark">f</span> FORME</a><p>Considered essentials for wherever life takes you. Made with care, worn with joy.</p></div>
+      <div class="footer-col"><h3>Explore</h3><button data-page="shop">Shop all</button><button data-category="New">New arrivals</button><button data-page="wishlist">Wishlist</button><button data-page="story">Our approach</button></div>
+      <div class="footer-col"><h3>Here to help</h3><a href="mailto:hello@formestudio.example">Contact us</a><a href="mailto:hello@formestudio.example">Shipping & returns</a><a href="mailto:hello@formestudio.example">FAQs</a></div>
+      <div class="footer-col"><h3>A note from us</h3><p class="newsletter-copy">A little inspiration, new arrivals, and 10% off your first order.</p><form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit" aria-label="Subscribe">Join ↗</button></form></div>
+    </div>
+    <div class="footer-bottom"><span>© 2025 Forme Studio. Made for the everyday.</span><span>Privacy &nbsp; · &nbsp; Terms &nbsp; · &nbsp; USD ($)</span></div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      { id: "linen-shirt", name: "The Linen Shirt", category: "Clothing", price: 98, tag: "Bestseller", description: "Relaxed fit · European flax linen", colors: ["#e8e0d1", "#737767", "#d9d4c8"], image: "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=900&q=82" },
+      { id: "everyday-knit", name: "Everyday Knit", category: "Clothing", price: 128, tag: "New", description: "Organic cotton · Soft rib texture", colors: ["#d9d2c3", "#5e6459", "#343b3c"], image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=82" },
+      { id: "wide-leg-trouser", name: "Wide Leg Trouser", category: "Clothing", price: 145, tag: "New", description: "Fluid drape · Recycled blend", colors: ["#c9c4b8", "#3f453e"], image: "https://images.unsplash.com/photo-1506629905607-d9fcd72c4c48?auto=format&fit=crop&w=900&q=82" },
+      { id: "weekend-tote", name: "The Weekend Tote", category: "Accessories", price: 72, tag: "Bestseller", description: "Room for everything · Cotton canvas", colors: ["#c5b79e", "#475343"], image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=82" },
+      { id: "studio-jacket", name: "Studio Jacket", category: "Clothing", price: 188, tag: "New", description: "Easy layering · Responsible cotton", colors: ["#777964", "#d1c9b8"], image: "https://images.unsplash.com/photo-1548126032-079a0fb0099d?auto=format&fit=crop&w=900&q=82" },
+      { id: "classic-tee", name: "The Classic Tee", category: "Clothing", price: 54, tag: "Essential", description: "A better basic · Organic cotton", colors: ["#eeece6", "#252724", "#9d9c8b"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=82" },
+      { id: "leather-crossbody", name: "Soft Leather Crossbody", category: "Accessories", price: 165, tag: "Made to last", description: "Supple leather · Everyday proportions", colors: ["#75563f", "#282923"], image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=82" },
+      { id: "relaxed-denim", name: "Relaxed Straight Denim", category: "Clothing", price: 138, tag: "Just in", description: "Mid-rise · Better cotton denim", colors: ["#53687a", "#b2a994"], image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=82" }
+    ];
+    const categories = ["All pieces", "New", "Clothing", "Accessories"];
+    const state = {
+      page: "shop",
+      category: "All pieces",
+      search: "",
+      sort: "featured",
+      wishlist: JSON.parse(localStorage.getItem("forme-wishlist") || "[]"),
+      cart: JSON.parse(localStorage.getItem("forme-cart") || "{}")
+    };
+    const money = value => "$" + Number(value).toFixed(2);
+    const productById = id => products.find(product => product.id === id);
+    const safeImage = "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=900&q=80";
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("visible");
+      clearTimeout(showToast.timeout);
+      showToast.timeout = setTimeout(() => toast.classList.remove("visible"), 2400);
+    }
+    function persist() {
+      localStorage.setItem("forme-wishlist", JSON.stringify(state.wishlist));
+      localStorage.setItem("forme-cart", JSON.stringify(state.cart));
+    }
+    function cartEntries() {
+      return Object.entries(state.cart).map(([id, quantity]) => ({ product: productById(id), quantity: Number(quantity) })).filter(entry => entry.product && entry.quantity > 0);
+    }
+    function cartCount() { return cartEntries().reduce((sum, entry) => sum + entry.quantity, 0); }
+    function cartSubtotal() { return cartEntries().reduce((sum, entry) => sum + entry.product.price * entry.quantity, 0); }
+    function renderCounts() {
+      document.getElementById("cartCount").textContent = cartCount();
+      document.getElementById("wishlistCount").textContent = state.wishlist.length;
+    }
+    function renderFilters() {
+      document.getElementById("filters").innerHTML = categories.map(category =>
+        `<button class="filter-chip ${state.category === category ? "active" : ""}" data-filter="${category}">${category}</button>`
+      ).join("");
+    }
+    function productCard(product) {
+      const saved = state.wishlist.includes(product.id);
+      return `<article class="product-card">
+        <div class="product-image-wrap">
+          <img class="product-image" src="${product.image}" alt="${product.name}" loading="lazy" onerror="this.onerror=null;this.src='${safeImage}'">
+          <span class="product-tag">${product.tag}</span>
+          <button class="wishlist-button ${saved ? "saved" : ""}" data-wishlist="${product.id}" aria-label="${saved ? "Remove from" : "Add to"} wishlist">
+            <svg viewBox="0 0 24 24"><path d="M20.8 8.7c0 5.2-8.8 10.1-8.8 10.1S3.2 13.9 3.2 8.7A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8.8 1.4Z"/></svg>
+          </button>
+          <button class="quick-add" data-add="${product.id}">Add to bag — ${money(product.price)}</button>
+        </div>
+        <div class="product-meta">
+          <div class="product-title-line"><h3 class="product-title">${product.name}</h3><span class="product-price">${money(product.price)}</span></div>
+          <p class="product-description">${product.description}</p>
+          <div class="swatches" aria-label="Available colors">${product.colors.map(color => `<span class="swatch" style="background:${color}"></span>`).join("")}</div>
+        </div>
+      </article>`;
+    }
+    function getVisibleProducts() {
+      let visible = products.filter(product => {
+        const categoryMatch = state.category === "All pieces" || (state.category === "New" ? ["New", "Just in"].includes(product.tag) : product.category === state.category);
+        const searchMatch = (product.name + " " + product.description + " " + product.category).toLowerCase().includes(state.search.toLowerCase());
+        return categoryMatch && searchMatch;
+      });
+      if (state.sort === "price-low") visible.sort((a, b) => a.price - b.price);
+      if (state.sort === "price-high") visible.sort((a, b) => b.price - a.price);
+      if (state.sort === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
+      return visible;
+    }
+    function renderShop() {
+      renderFilters();
+      const visible = getVisibleProducts();
+      document.getElementById("productGrid").innerHTML = visible.length
+        ? visible.map(productCard).join("")
+        : `<div class="empty-state"><h3>No pieces found</h3><p>Try a different search or category.</p></div>`;
+    }
+    function renderWishlist() {
+      const saved = state.wishlist.map(productById).filter(Boolean);
+      document.getElementById("wishlistGrid").innerHTML = saved.length
+        ? saved.map(productCard).join("")
+        : `<div class="empty-state"><h3>Your wishlist is waiting</h3><p>Save the pieces you love and find them here whenever you're ready.</p><button class="button secondary" data-page="shop">Explore the collection</button></div>`;
+    }
+    function totalsMarkup(subtotal) {
+      const shipping = subtotal === 0 || subtotal >= 150 ? 0 : 8;
+      return `<div class="summary-row"><span>Subtotal</span><span>${money(subtotal)}</span></div>
+        <div class="summary-row"><span>Shipping</span><span>${shipping === 0 ? (subtotal >= 150 ? "Complimentary" : "—") : money(shipping)}</span></div>
+        <div class="summary-row total"><span>Total</span><span>${money(subtotal + shipping)}</span></div>`;
+    }
+    function renderCart() {
+      const entries = cartEntries();
+      const container = document.getElementById("cartContent");
+      if (!entries.length) {
+        container.innerHTML = `<div class="empty-page"><div class="empty-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></div><h2>Your bag is taking a breather</h2><p>There are no pieces in your bag just yet.</p><button class="button" data-page="shop">Find your forever pieces</button></div>`;
+        return;
+      }
+      document.getElementById("cartSubtitle").textContent = `${cartCount()} ${cartCount() === 1 ? "piece" : "pieces"} selected. Looking good.`;
+      container.innerHTML = `<div class="list-layout">
+        <div class="cart-list">${entries.map(({product, quantity}) => `<article class="cart-item">
+          <img src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='${safeImage}'">
+          <div class="cart-item-info"><h3>${product.name}</h3><p>${product.description}</p>
+            <div class="quantity-control"><button data-quantity="${product.id}" data-change="-1" aria-label="Decrease quantity">−</button><span>${quantity}</span><button data-quantity="${product.id}" data-change="1" aria-label="Increase quantity">+</button></div>
+            <button class="remove-button" data-remove="${product.id}">Remove</button>
+          </div><span class="cart-item-price">${money(product.price * quantity)}</span>
+        </article>`).join("")}</div>
+        <aside class="summary-card"><h2>Order summary</h2>${totalsMarkup(cartSubtotal())}<button class="button" data-page="payment">Continue to checkout <svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button><p class="summary-note">Taxes calculated at checkout. Free shipping over $150.</p></aside>
+      </div>`;
+    }
+    function renderCheckout() {
+      const entries = cartEntries();
+      const container = document.getElementById("checkoutContent");
+      if (!entries.length) {
+        container.innerHTML = `<div class="empty-page"><h2>Your bag is empty</h2><p>Add something you love before heading to checkout.</p><button class="button" data-page="shop">Explore the collection</button></div>`;
+        return;
+      }
+      const subtotal = cartSubtotal();
+      const shipping = subtotal >= 150 ? 0 : 8;
+      container.innerHTML = `<div class="checkout-layout">
+        <form class="checkout-form" id="paymentForm">
+          <section class="form-section"><h2>Contact information</h2><div class="field-grid">
+            <div class="field full"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+          </div></section>
+          <section class="form-section"><h2>Shipping address</h2><div class="field-grid">
+            <div class="field"><label for="firstName">First name</label><input id="firstName" name="firstName" autocomplete="given-name" required></div>
+            <div class="field"><label for="lastName">Last name</label><input id="lastName" name="lastName" autocomplete="family-name" required></div>
+            <div class="field full"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address" required></div>
+            <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required></div>
+            <div class="field"><label for="postal">Postal code</label><input id="postal" name="postal" autocomplete="postal-code" required></div>
+            <div class="field full"><label for="country">Country / region</label><select id="country" name="country" required><option value="">Select a country</option><option>United States</option><option>Canada</option><option>United Kingdom</option><option>Australia</option><option>France</option><option>Germany</option><option>Other</option></select></div>
+          </div></section>
+          <section class="form-section"><h2>Payment</h2>
+            <label class="payment-method"><input type="radio" name="payment" checked><span>Credit or debit card</span><span class="payment-logos">VISA &nbsp; MC &nbsp; AMEX</span></label>
+            <div class="field-grid">
+              <div class="field full"><label for="cardName">Name on card</label><input id="cardName" name="cardName" autocomplete="cc-name" required></div>
+              <div class="field full"><label for="cardNumber">Card number</label><input id="cardNumber" name="cardNumber" inputmode="numeric" autocomplete="cc-number" placeholder="1234 5678 9012 3456" minlength="12" maxlength="23" required></div>
+              <div class="field"><label for="expiry">Expiration date</label><input id="expiry" name="expiry" autocomplete="cc-exp" placeholder="MM / YY" maxlength="7" required></div>
+              <div class="field"><label for="securityCode">Security code</label><input id="securityCode" name="securityCode" inputmode="numeric" autocomplete="cc-csc" placeholder="CVC" minlength="3" maxlength="4" required></div>
+            </div>
+            <p class="demo-note">Demo checkout only. No payment is processed and card details are not stored or transmitted.</p>
+            <p class="form-error" id="formError">Please review your details and try again.</p>
+          </section>
+          <button class="button" type="submit" style="width:100%;margin-top:18px">Place demo order · ${money(subtotal + shipping)}</button>
+        </form>
+        <aside class="checkout-summary"><h2>Your order</h2><div class="mini-items">${entries.map(({product, quantity}) => `<div class="mini-item"><span>${product.name} × ${quantity}</span><strong>${money(product.price * quantity)}</strong></div>`).join("")}</div>${totalsMarkup(subtotal)}</aside>
+      </div>`;
+    }
+    function renderPage() {
+      document.querySelectorAll(".page").forEach(page => page.classList.remove("active"));
+      const page = document.getElementById(state.page + "Page");
+      if (page) page.classList.add("active");
+      document.querySelectorAll(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.page === state.page));
+      if (state.page === "wishlist") renderWishlist();
+      if (state.page === "cart") renderCart();
+      if (state.page === "payment") renderCheckout();
+      document.getElementById("mainNav").classList.remove("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function goToPage(page) {
+      state.page = page;
+      renderPage();
+    }
+    function addToCart(id) {
+      state.cart[id] = (Number(state.cart[id]) || 0) + 1;
+      persist();
+      renderCounts();
+      if (state.page === "cart") renderCart();
+      if (state.page === "payment") renderCheckout();
+      showToast(`${productById(id).name} added to your bag`);
+    }
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter(item => item !== id);
+        showToast("Removed from your wishlist");
+      } else {
+        state.wishlist.push(id);
+        showToast("Saved to your wishlist");
+      }
+      persist();
+      renderCounts();
+      renderShop();
+      if (state.page === "wishlist") renderWishlist();
+    }
+
+    document.addEventListener("click", event => {
+      const pageControl = event.target.closest("[data-page]");
+      if (pageControl) { event.preventDefault(); goToPage(pageControl.dataset.page); return; }
+      const categoryControl = event.target.closest("[data-category]");
+      if (categoryControl) {
+        event.preventDefault();
+        state.page = "shop";
+        state.category = categoryControl.dataset.category;
+        state.search = "";
+        document.getElementById("searchInput").value = "";
+        renderShop();
+        renderPage();
+        document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      const filter = event.target.closest("[data-filter]");
+      if (filter) { state.category = filter.dataset.filter; renderShop(); return; }
+      const add = event.target.closest("[data-add]");
+      if (add) { addToCart(add.dataset.add); return; }
+      const wish = event.target.closest("[data-wishlist]");
+      if (wish) { toggleWishlist(wish.dataset.wishlist); return; }
+      const quantity = event.target.closest("[data-quantity]");
+      if (quantity) {
+        const id = quantity.dataset.quantity;
+        state.cart[id] = (Number(state.cart[id]) || 0) + Number(quantity.dataset.change);
+        if (state.cart[id] <= 0) delete state.cart[id];
+        persist(); renderCounts(); renderCart();
+        return;
+      }
+      const remove = event.target.closest("[data-remove]");
+      if (remove) {
+        delete state.cart[remove.dataset.remove];
+        persist(); renderCounts(); renderCart(); showToast("Piece removed from your bag");
+        return;
+      }
+      if (event.target.closest("[data-scroll-shop]")) document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("searchInput").addEventListener("input", event => { state.search = event.target.value; renderShop(); });
+    document.getElementById("sortSelect").addEventListener("change", event => { state.sort = event.target.value; renderShop(); });
+    document.getElementById("searchFocus").addEventListener("click", () => {
+      goToPage("shop");
+      document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("searchInput").focus(), 350);
+    });
+    document.getElementById("menuToggle").addEventListener("click", () => document.getElementById("mainNav").classList.toggle("open"));
+    document.addEventListener("submit", event => {
+      if (event.target.id !== "paymentForm") return;
+      event.preventDefault();
+      const form = event.target;
+      if (!form.reportValidity()) return;
+      const orderNumber = "FM-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      state.cart = {};
+      persist(); renderCounts();
+      document.getElementById("checkoutContent").innerHTML = `<div class="confirmation"><div class="checkmark">✓</div><h2>Thank you. It's a start.</h2><p>Your demo order <strong>${orderNumber}</strong> has been placed. This is a storefront preview; no payment was processed.</p><button class="button" data-page="shop">Back to the collection</button></div>`;
+      document.querySelector(".checkout-progress").innerHTML = `<span>01 &nbsp; Information</span><span class="line"></span><span>02 &nbsp; Payment</span><span class="line"></span><span class="current">03 &nbsp; Complete</span>`;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      showToast("Thanks for joining us. Look out for a note soon.");
+    });
+    renderShop();
+    renderCounts();
+  </script>
+</body>
+</html>
